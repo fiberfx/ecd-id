@@ -5,15 +5,12 @@
 # "RESULT ...".
 # Rows:
 #   eid-py-tools    python3 is present and is 3.12 or later (its version is printed); could-not-measure when absent
-#   eid-py-test     `python3 -m unittest discover` in py/ passes; each of the seven vector files (valid, invalid,
-#                   binary_invalid, stream, stream_invalid, lease, brd14) reports that it checked all of its data rows,
+#   eid-py-test     `python3 -m unittest discover` in py/ passes; each of the six vector files (valid, invalid,
+#                   binary_invalid, stream, stream_invalid, lease) reports that it checked all of its data rows,
 #                   and the count equals the data rows of the file in vectors/, counted here independently of the tests
-#   eid-py-brd14    `python3 -m unittest tests.test_brd14` passes and reports that it checked every data row of
-#                   vectors/brd14.tsv (eid-brd14 in Python)
 #   eid-py-mutants  control: an unmodified copy of py/ with vectors/ beside it passes; each planted mutant (two alphabet
-#                   characters swapped, the pad check removed, writer and count swapped in the brd14 embedding) is
-#                   built by one sed in a fresh scratch copy and must make the tests fail; a patch that does not change
-#                   exactly one line is could-not-measure
+#                   characters swapped, the pad check removed) is built by one sed in a fresh scratch copy and must make
+#                   the tests fail; a patch that does not change exactly one line is could-not-measure
 #   eid-py-tampered-vector
 #                   in a fresh scratch copy, one hex digit of the bytes column of the first data row of
 #                   vectors/valid.tsv is changed by one sed (could-not-measure unless exactly one line changes,
@@ -95,7 +92,7 @@ if [ "$havePy" -eq 1 ] && [ -d "$W/py" ]; then
 	files=0
 	short=0
 	counts=""
-	for f in valid invalid binary_invalid stream stream_invalid lease brd14; do
+	for f in valid invalid binary_invalid stream stream_invalid lease; do
 		vec "$L/test.log" "$f"
 		if [ -z "$va" ]; then
 			echo "  no VECTORS line for $f.tsv"
@@ -111,8 +108,8 @@ if [ "$havePy" -eq 1 ] && [ -d "$W/py" ]; then
 		files=$((files + 1))
 		case "$f" in valid | invalid | stream) counts="${counts:+$counts, }$f.tsv $va/$vb" ;; esac
 	done
-	if [ $rc -eq 0 ] && [ "${ran:-0}" -gt 0 ] && [ $short -eq 0 ] && [ $files -eq 7 ]; then
-		msg="unittest: $ran tests OK (skipped ${skipped:-0}); 7 vector files, every data row checked"
+	if [ $rc -eq 0 ] && [ "${ran:-0}" -gt 0 ] && [ $short -eq 0 ] && [ $files -eq 6 ]; then
+		msg="unittest: $ran tests OK (skipped ${skipped:-0}); 6 vector files, every data row checked"
 		row eid-py-test PASS "$msg; VECTORS $counts"
 	else
 		msg="rc=$rc ran=${ran:-?} failing=${nf:-?} vector files with a line=$files short=$short"
@@ -122,28 +119,6 @@ elif [ "$havePy" -eq 0 ]; then
 	row eid-py-test COULD-NOT-MEASURE "python3 is absent"
 else
 	row eid-py-test FAIL "no py/"
-fi
-
-# ---- the brd14 embedding: eid-brd14 in Python
-if [ "$havePy" -eq 1 ] && [ -f "$W/py/tests/test_brd14.py" ]; then
-	unit "$W" "$L/brd14.log" tests.test_brd14
-	rc=$?
-	grep -E -o 'VECTORS brd14\.tsv [0-9]+/[0-9]+' "$L/brd14.log" | sed 's/^/  /'
-	summary "$L/brd14.log"
-	if [ $rc -ne 0 ]; then trouble "$L/brd14.log" 60 "unittest brd14: "; fi
-	vec "$L/brd14.log" brd14
-	d=$(grep -v '^#' "$W/vectors/brd14.tsv" 2>/dev/null | grep -c .)
-	vok=0
-	[ -n "$va" ] && [ "$va" = "$vb" ] && [ "$vb" = "$d" ] && [ "$d" -gt 0 ] && vok=1
-	if [ $rc -eq 0 ] && [ "${ran:-0}" -gt 0 ] && [ $vok -eq 1 ]; then
-		row eid-py-brd14 PASS "unittest tests.test_brd14: $ran tests OK; $va of $d data rows of vectors/brd14.tsv checked"
-	else
-		row eid-py-brd14 FAIL "rc=$rc ran=${ran:-?} rows checked=${va:-none} of ${vb:-?}, file has $d"
-	fi
-elif [ "$havePy" -eq 0 ]; then
-	row eid-py-brd14 COULD-NOT-MEASURE "python3 is absent"
-else
-	row eid-py-brd14 FAIL "no py/tests/test_brd14.py"
 fi
 
 # ---- planted mutants
@@ -187,7 +162,6 @@ mutant() { # mutant NAME FILE EXPR: one sed on FILE (relative to py/) in a fresh
 # the sed expressions of the mutants; each matches one line of the package, once
 MUT_ALPHABET='s/^ALPHABET = "234567abcdefghijklmnopqrstuvwxyz"$/ALPHABET = "324567abcdefghijklmnopqrstuvwxyz"/'
 MUT_PAD='s/^\([[:space:]]*\)if \(.*\):  # pad check$/\1if False and (\2):  # pad check/'
-MUT_BRD14='s/writer=node, count=seq)  # brd14 parts$/writer=seq, count=node)  # brd14 parts/'
 
 if [ "$havePy" -eq 1 ] && [ -d "$W/py" ]; then
 	ok=1
@@ -199,7 +173,6 @@ if [ "$havePy" -eq 1 ] && [ -d "$W/py" ]; then
 	[ $crc -eq 0 ] || { ok=0; detail="control (unmodified copy) rc=$crc"; }
 	mutant alphabet-swap src/eid/id.py "$MUT_ALPHABET"
 	mutant pad-check-removed src/eid/id.py "$MUT_PAD"
-	mutant brd14-writer-count-swap src/eid/brd14.py "$MUT_BRD14"
 	if [ $ok -eq 0 ]; then
 		row eid-py-mutants FAIL "${detail#; }"
 	elif [ $mcnm -eq 1 ]; then

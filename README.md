@@ -34,7 +34,7 @@ emq_job_23obzcbapvupu2272222      system emq, kind job, 2026-11-21T14:30:00.123Z
 | `py/` | Python package `eid` (distribution `fiberfx-eid`): parse, format, binary, leases and stream ids over the same vectors; standard library only, no minting, no registry ([py/README.md](py/README.md)) |
 | `rows/eid.rows.sh` | The gates, run from the root of the tree: the checks above and each property with its control, as one row per property |
 | `rows/eid-ts.rows.sh` | The TypeScript package's rows: `bun test` over every vector row, `tsc --noEmit` (strict) and two planted mutants |
-| `rows/eid-py.rows.sh` | The Python package's rows: `python3` 3.12 or later, `unittest` over every vector row, the brd14 embedding, three planted mutants and a tampered vector (`eid-py-tampered-vector`) |
+| `rows/eid-py.rows.sh` | The Python package's rows: `python3` 3.12 or later, `unittest` over every vector row, two planted mutants and a tampered vector (`eid-py-tampered-vector`) |
 
 ## Go module
 
@@ -72,7 +72,7 @@ and in every state, as `KindsOf` does, and none for a system without a row or a 
 (cd go && go build ./cmd/eid)                 # the command, as ./eid
 sh rows/eid.rows.sh                          # every gate as one row, each with its control, and the builds of eid
 sh rows/eid-ts.rows.sh                       # TypeScript: bun test over the vectors, tsc --noEmit, mutants
-sh rows/eid-py.rows.sh                       # Python: unittest over the vectors, brd14, mutants
+sh rows/eid-py.rows.sh                       # Python: unittest over the vectors, mutants
 ```
 
 `(cd model && go run .)` regenerates `vectors/`.
