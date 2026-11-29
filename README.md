@@ -22,7 +22,7 @@ emq_job_23obzcbapvupu2272222      system emq, kind job, 2026-11-21T14:30:00.123Z
 | [spec/id.md](spec/id.md) | Binary layout, alphabet, canonical text, strict parse and its refusals |
 | [spec/stream.md](spec/stream.md) | The Valkey stream-id mapping and its inverse |
 | [spec/lease.md](spec/lease.md) | Leases, writer numbers, the allocator, the minter, the pid guard, detached minting and the door |
-| [spec/registry.md](spec/registry.md) | The systems and kinds files, roles, classes, retirement, the kind-only check of lease-free ids and the brd14 embedding |
+| [spec/registry.md](spec/registry.md) | The systems and kinds files, roles, classes, retirement and the kind-only check of lease-free ids |
 | [spec/mxdb.md](spec/mxdb.md) | mxdb's store, database and owner identities; the lineage |
 | [spec/cli.md](spec/cli.md) | The command `eid`: parse, validate and mint from a shell, from a store or from a lease; take a lease for a process (`eid lease`) |
 | `registry/` | `systems.tsv` and `kinds.tsv` |
