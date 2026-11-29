@@ -126,9 +126,11 @@ A process takes its lease with `eid lease SYSTEM --store "$EID_STORE"` ([spec/cl
 
 ### Release notes
 
-- **Unreleased:** the old 14-character codec is removed from the Go, Rust, TypeScript and Python ports (exported
-  symbols listed in e0734dc8); the next tag is a minor version (go v0.12.0, crate and fiberfx-eid 0.12.0), cut on the
-  Operator's word.
+- **0.12.0** removes the old 14-character codec from the Go, Rust, TypeScript and Python ports, an API removal, so a
+  minor version (exported symbols listed in e0734dc8 and fe8f154a; the Operator, 29 Nov 2026: "Tag tonight"). Its vector
+  file and the spec's section on it go; the removal changes no other vector file, and the registry keeps the code `brd`
+  as a retired row. It also registers the live system `llm` (home m5; kinds `ses`, `cnv` and `arc`). The crate `eid` and
+  `fiberfx-eid` take 0.12.0, and the Go module `github.com/fiberfx/ecd-id/go` takes v0.12.0.
 - **0.11.2** changes the registry only; no library code changed. The kind slot of the system `app` names a subsystem,
   not a content kind (the Operator, 28 Nov 2026: "Fibervisor now owns the system of the apps app_<sub>_ with a
   subsystem <sub>"). `app` is named "swappable apps under Fibervisor", with owner `fvx` and home `echd-os` as before.
@@ -172,10 +174,11 @@ A process takes its lease with `eid lease SYSTEM --store "$EID_STORE"` ([spec/cl
   evaluation; the READMEs name the tampered-vector row and state the scope. The Go model in `model/` emits the new
   vector rows; no Go or Rust library code and no registry row changed; the crate `eid` and `fiberfx-eid` take 0.10.1.
 - **0.10.0** adds the Python package `eid` under `py/` (distribution `fiberfx-eid` 0.10.0, Python 3.12 or later,
-  standard library only): parse, format, strict text, binary, the lease arithmetic, stream ids and the old 14-character codec's
-  embedding with its registry layer, the scope of the TypeScript package; no minting, no registry files, no lease store, no
-  command. `rows/eid-py.rows.sh` runs its tests over every data row of seven vector files, three planted mutants and a
-  tampered vector. No Go, Rust or TypeScript code, vector or registry row changed; the crate `eid` takes 0.10.0.
+  standard library only): parse, format, strict text, binary, the lease arithmetic, stream ids and the old 14-character
+  codec's embedding with its registry layer, the scope of the TypeScript package; no minting, no registry files, no
+  lease store, no command. `rows/eid-py.rows.sh` runs its tests over every data row of seven vector files, three planted
+  mutants and a tampered vector. No Go, Rust or TypeScript code, vector or registry row changed; the crate `eid` takes
+  0.10.0.
 - **0.9.2** changes the registry only; no code changed. The system `kan` gains the kinds `aus` (agentic user story),
   `fea` (features catalogue), `spc` (specification or contract), `epc` (epic), `rng` (rung), `pgm` (program node),
   `prj` (project node) and `trk` (track node), all entities, beside `doc`; every other record of the KAN home's specs
