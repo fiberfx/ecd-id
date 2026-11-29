@@ -94,7 +94,6 @@ Test names carry the property they check: Rust tests start with `g1_` to `g11_`,
 | `g11` | One-case text |
 | `g12` | The file store: the record is on disk, one activation per system, 2 processes × 1,000 grants give 2,000 distinct writers; the control without the lock repeats them (Go only) |
 | `g13` | The command `eid`: its output, exit status and refusals against `vectors/cli.tsv`; stores, `eid lease`, detached ids (Go only) |
-| `g14` | brd14 ids: every row of `vectors/brd14.tsv` both ways, pure and through the registry layer, with every refusal; byte order equals brd14 order; random ids return |
 
 Each property has a violating case beside its good case: a control input that the check refuses, or a fault whose
 effect the test counts. The Rust test `g4_valkey_live` runs against a Valkey server when `EID_VALKEY` names its
@@ -127,6 +126,8 @@ A process takes its lease with `eid lease SYSTEM --store "$EID_STORE"` ([spec/cl
 
 ### Release notes
 
+- **Unreleased:** the old 14-character codec is removed from the Go, Rust and TypeScript ports (exported symbols
+  listed in e0734dc8); the next tag is a minor version (go v0.12.0, crate 0.12.0), cut on the Operator's word.
 - **0.11.2** changes the registry only; no library code changed. The kind slot of the system `app` names a subsystem,
   not a content kind (the Operator, 28 Nov 2026: "Fibervisor now owns the system of the apps app_<sub>_ with a
   subsystem <sub>"). `app` is named "swappable apps under Fibervisor", with owner `fvx` and home `echd-os` as before.
@@ -190,5 +191,5 @@ Version 1 holds the format, the reference model, the vectors and the Rust and Go
 kind constants and subsystem adoption are out of scope for version 1; the tree holds no Elixir code.
 
 The TypeScript package (`ts/`) and the Python package (`py/`) follow the same vectors with a narrower scope: they parse,
-format and convert ids, leases and stream ids, and embed brd14 ids; they do not mint and hold no registry. Both are
+format and convert ids, leases and stream ids; they do not mint and hold no registry. Both are
 private until a publish is decided.
