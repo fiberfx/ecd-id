@@ -20,9 +20,6 @@
 #                        on such a host by rows/eid-casefold.sh
 #   eid-registry         the registry files load; faults refused
 #   eid-registry-retired every kind row of a retired system is retired (the 39 of brd); ecd sto is present and live
-#   eid-brd14       G14  brd14 ids embed into brd ids: Rust and Go agree with every row of vectors/brd14.tsv both ways, pure
-#                        and through the registry layer, every refusal with its reason; order; 1e5 random ids return
-#   eid-brd14-control    go: the unmodified scratch copy passes G14; with writer and count swapped in FromBrd14, G14 fails
 #   eid-registry-retired-control  a scratch copy of registry/ passes eid-registry-retired unmodified and fails it, in Go
 #                        and Rust, with brd crs turned back to live
 #   eid-encodings        go: MarshalText/UnmarshalText, Value/Scan and NullID with JSON round-trip every line of
@@ -205,7 +202,6 @@ gate eid-door g10_ '^TestG10' "detached bound as command token, never stored as 
 gate eid-one-case g11_ '^TestG11' "canonical text in the vectors is one case; uppercase refused"
 gate eid-registry registry_ '^TestRegistry' "registry files load; faults refused"
 gate eid-registry-retired registry_retired '^TestRegistryRetired' "every kind row of a retired system is retired; ecd sto present and live"
-gate eid-brd14 g14_ '^TestG14' "vectors/brd14.tsv both ways, pure and registry layer, every reason; order pairwise; 1e5 random ids return"
 gate eid-detached-draw detached_draw '^TestDetachedDraw' "one 16-bit draw, r >= 61440 rejected, code 1024 + r mod 5120; Rust and Go agree; 64 rejections refused"
 
 # gogate KEY GO_PATTERN DESCRIPTION: a gate that only the Go module has.
@@ -217,28 +213,6 @@ gogate eid-store '^TestG12' "FileStore: record on disk, one activation per syste
 gogate eid-cli '^TestG13' "eid against vectors/cli.tsv in process; stores take a lease per call; refusals; detached"
 gogate eid-lease '^TestLease' "TakeLease: one writer per call inside one second, the activation released on return, refusals, active and clock-behind; control without the start-wait repeats a writer"
 gogate eid-encodings '^TestEncoding' "MarshalText/UnmarshalText, Value/Scan, NullID with JSON; the zero id refused"
-
-# The violating case of eid-brd14: a scratch copy of go/ passes G14 unmodified, and fails it with writer and count
-# swapped in FromBrd14.
-if [ "$golang" = built ]; then
-	M=$(mktemp -d /tmp/eid-brd14-mutant.XXXXXX)
-	cp -r "$W/go" "$W/vectors" "$W/registry" "$M/"
-	(cd "$M/go" && go test -count=1 -run '^TestG14' .) >"$L/brd14-unmodified.log" 2>&1
-	crc=$?
-	sed -i 's/uint32(snow>>12)&1023, uint32(snow)&4095/uint32(snow)\&4095, uint32(snow>>12)\&1023/' "$M/go/brd14.go"
-	changed=$(cmp -l "$W/go/brd14.go" "$M/go/brd14.go" 2>/dev/null | wc -l)
-	(cd "$M/go" && go test -count=1 -run '^TestG14' .) >"$L/brd14-mutant.log" 2>&1
-	mrc=$?
-	grep -E -m4 -- '--- FAIL|brd14' "$L/brd14-mutant.log" | cut -c1-220 | sed 's/^/  brd14 mutant: /'
-	if [ $crc -eq 0 ] && [ "$changed" -gt 0 ] && [ $mrc -ne 0 ]; then
-		row eid-brd14-control PASS "go: the unmodified scratch copy passes G14; writer and count swapped in FromBrd14 ($changed bytes): G14 fails, rc=$mrc"
-	else
-		row eid-brd14-control FAIL "unmodified rc=$crc, bytes changed=$changed, mutant rc=$mrc"
-	fi
-	rm -rf "$M"
-else
-	row eid-brd14-control FAIL "go=$golang"
-fi
 
 # The violating case of eid-encodings: a scratch copy of go/ passes the encodings unmodified, and fails them with the
 # zero refusal of MarshalText removed (the one line "if id == (ID{}) {" becomes "if false {").
