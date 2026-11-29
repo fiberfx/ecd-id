@@ -126,8 +126,9 @@ A process takes its lease with `eid lease SYSTEM --store "$EID_STORE"` ([spec/cl
 
 ### Release notes
 
-- **Unreleased:** the old 14-character codec is removed from the Go, Rust and TypeScript ports (exported symbols
-  listed in e0734dc8); the next tag is a minor version (go v0.12.0, crate 0.12.0), cut on the Operator's word.
+- **Unreleased:** the old 14-character codec is removed from the Go, Rust, TypeScript and Python ports (exported
+  symbols listed in e0734dc8); the next tag is a minor version (go v0.12.0, crate and fiberfx-eid 0.12.0), cut on the
+  Operator's word.
 - **0.11.2** changes the registry only; no library code changed. The kind slot of the system `app` names a subsystem,
   not a content kind (the Operator, 28 Nov 2026: "Fibervisor now owns the system of the apps app_<sub>_ with a
   subsystem <sub>"). `app` is named "swappable apps under Fibervisor", with owner `fvx` and home `echd-os` as before.

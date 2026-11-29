@@ -9,7 +9,6 @@ from eid import Refusal
 
 ROOT = Path(__file__).resolve().parents[2]
 VECTORS = ROOT / "vectors"
-REGISTRY = ROOT / "registry"
 
 _HEX = re.compile(r"(?:[0-9a-f]{2})*")
 

@@ -30,14 +30,10 @@ row() { # row KEY RESULT DETAIL
 	case "$2" in FAIL) fail=1 ;; COULD-NOT-MEASURE) cnm=1 ;; esac
 }
 
-unit() { # unit DIR LOG [MODULE]: the tests of DIR/py, all of them or one module, verbose, standard error joined
+unit() { # unit DIR LOG: the tests of DIR/py, all of them, verbose, standard error joined
 	(
 		cd "$1/py" || exit 1
-		if [ $# -ge 3 ]; then
-			PYTHONPATH=src python3 -m unittest "$3" -v
-		else
-			PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
-		fi
+		PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 	) >"$2" 2>&1
 }
 
