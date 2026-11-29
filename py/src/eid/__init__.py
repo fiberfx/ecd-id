@@ -1,19 +1,10 @@
 """
-The Ecd ID (eid), version 1: parse, format, strict text, binary, leases, stream ids and the brd14 embedding.
+The Ecd ID (eid), version 1: parse, format, strict text, binary, leases and stream ids.
 
-The package follows spec/id.md, spec/stream.md, spec/lease.md and spec/registry.md#brd14 of the ecd-id repository and
-proves itself against the language-neutral vectors in vectors/. It does not mint, read the registry, store leases or
-talk to Valkey.
+The package follows spec/id.md, spec/stream.md and spec/lease.md of the ecd-id repository and proves itself against
+the language-neutral vectors in vectors/. It does not mint, read the registry, store leases or talk to Valkey.
 """
 
-from .brd14 import (
-    BRD14_EPOCH,
-    BRD14_LENGTH,
-    from_brd14,
-    from_brd14_registered,
-    to_brd14,
-    to_brd14_registered,
-)
 from .id import (
     ALPHABET,
     BYTE_LENGTH,
@@ -62,8 +53,6 @@ from .stream import (
 
 __all__ = [
     "ALPHABET",
-    "BRD14_EPOCH",
-    "BRD14_LENGTH",
     "BYTE_LENGTH",
     "COUNT_LIMIT",
     "INDEX_SLOTS",
@@ -86,8 +75,6 @@ __all__ = [
     "format",
     "format_lease",
     "format_stream_id",
-    "from_brd14",
-    "from_brd14_registered",
     "from_bytes",
     "from_parts",
     "from_stream_id",
@@ -100,8 +87,6 @@ __all__ = [
     "parse_stream_id",
     "stream_less",
     "system_id",
-    "to_brd14",
-    "to_brd14_registered",
     "to_stream_id",
     "valid",
     "valid_binary",

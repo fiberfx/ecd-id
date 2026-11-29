@@ -82,25 +82,13 @@ The text form `system:writer:not_before:not_after` of [`../spec/lease.md`](../sp
 | `writer_for(second, index)` | `(second mod 2^17) × 2^13 + index mod 2^13`. Reason: `range` for an argument that is not a non-negative `int`. |
 | `LEASE_TERM_MAX`, `SECOND_SLOTS`, `INDEX_SLOTS` | The lease constants. |
 
-### brd14 ids
-
-The embedding of brd14 ids into ids of the system `brd` of [`../spec/registry.md`](../spec/registry.md#brd14).
-
-| Name | Meaning |
-|---|---|
-| `from_brd14(text)` | The id of a brd14 id: kind = the namespace in lowercase, time = `BRD14_EPOCH` + ts, writer = node, count = seq. The input is a `str`, read as UTF-8, or a bytes-like object. Reasons: `brd14-length`, `brd14-namespace`, `brd14-alphabet`, `brd14-range`. |
-| `to_brd14(eid)` | The inverse. Reasons: `brd14-system`, `brd14-time`, `brd14-writer`, `brd14-count`. |
-| `from_brd14_registered(text, brd_kinds)`, `to_brd14_registered(eid, brd_kinds)` | The registry layer: `brd_kinds` is a container of the kinds that `registry/kinds.tsv` gives the system `brd`, supplied by the caller; any other kind is refused with `brd14-kind`. |
-| `BRD14_LENGTH`, `BRD14_EPOCH` | The brd14 constants. |
-
 ## What it does not do
 
 - It does not mint. There is no minter, clock, lease store, allocator, restart or clone guard, and no door; the Go and
   Rust packages hold these. `vectors/mint.tsv` is therefore outside its scope.
 - It does not load the registry. The registry-aware checks (a system is registered and live, a kind has a row, a
-  field's role) live in Go and Rust. The brd14 registry layer takes the kinds of `brd` from the caller. An id here is
-  checked by layout and by kind only: three letters, with no registry lookup, so a lease-free id is not known to belong
-  to a registered system or kind.
+  field's role) live in Go and Rust. An id here is checked by layout and by kind only: three letters, with no registry
+  lookup, so a lease-free id is not known to belong to a registered system or kind.
 - It has no mxdb identities and no command line: `vectors/mxdb.tsv` and `vectors/cli.tsv` are outside its scope.
 - It does not talk to Valkey. `valkey_accepts` is the documented rule, not a connection.
 
@@ -108,18 +96,14 @@ The embedding of brd14 ids into ids of the system `brd` of [`../spec/registry.md
 
 ```sh
 cd py && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
-cd py && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest tests.test_brd14 -v
 ```
 
 The tests use `unittest` only and read
-`../vectors/{valid,invalid,binary_invalid,lease,stream,stream_invalid,brd14}.tsv`; the brd14 test also reads
-`../registry/kinds.tsv`. Each vector test asserts that the number of rows it checked equals the number of data rows
-in the file and prints `VECTORS <file> <checked>/<rows>` on a line of its own to standard error;
-the brd14 order test prints a line that starts with `BRD14`. Further tests in `tests/test_api.py` give one valid and
-one refused case for each function where the vectors leave a gap, and check the Python surface of an `Eid`
-(immutability, hashing, ordering, pickling).
+`../vectors/{valid,invalid,binary_invalid,lease,stream,stream_invalid}.tsv`. Each vector test asserts that the number of
+rows it checked equals the number of data rows in the file and prints `VECTORS <file> <checked>/<rows>` on a line of its
+own to standard error. Further tests in `tests/test_api.py` give one valid and one refused case for each function where
+the vectors leave a gap, and check the Python surface of an `Eid` (immutability, hashing, ordering, pickling).
 
-`../rows/eid-py.rows.sh` runs the tests, the brd14 test on its own and planted mutants (two alphabet characters swapped;
-the pad check removed; writer and count swapped in `from_brd14`), each of which must make the tests fail. Its row
-`eid-py-tampered-vector` changes one hex digit of the bytes column in the first data row of `../vectors/valid.tsv` in a
-scratch copy; the tests must fail on that copy.
+`../rows/eid-py.rows.sh` runs the tests and planted mutants (two alphabet characters swapped; the pad check removed),
+each of which must make the tests fail. Its row `eid-py-tampered-vector` changes one hex digit of the bytes column in
+the first data row of `../vectors/valid.tsv` in a scratch copy; the tests must fail on that copy.

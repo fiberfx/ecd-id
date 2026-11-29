@@ -3,7 +3,7 @@
 from typing import Literal
 
 #: The reasons a parse, a constructor or a conversion refuses an input; the strings are those of spec/id.md,
-#: spec/stream.md, spec/lease.md, spec/registry.md#brd14 and the vectors.
+#: spec/stream.md, spec/lease.md and the vectors.
 Reason = Literal[
     "length",
     "separator",
@@ -19,15 +19,6 @@ Reason = Literal[
     "lease-system",
     "lease-writer",
     "lease-window",
-    "brd14-length",
-    "brd14-namespace",
-    "brd14-alphabet",
-    "brd14-range",
-    "brd14-system",
-    "brd14-time",
-    "brd14-writer",
-    "brd14-count",
-    "brd14-kind",
 ]
 
 

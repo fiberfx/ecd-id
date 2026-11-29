@@ -31,7 +31,7 @@ emq_job_23obzcbapvupu2272222      system emq, kind job, 2026-11-21T14:30:00.123Z
 | `rs/` | Rust workspace, crate `eid`: standard library only, `unsafe` forbidden |
 | `go/` | Go module `github.com/fiberfx/ecd-id/go` (package `eid`): standard library only; `go/cmd/eid` is the command, `go/filestore.go` the lease store in a directory |
 | `ts/` | TypeScript package `@fiberfx/eid` (private): parse, format, binary, leases and stream ids over the same vectors; no runtime dependencies, no minting, no registry ([ts/README.md](ts/README.md)) |
-| `py/` | Python package `eid` (distribution `fiberfx-eid`): parse, format, binary, leases and stream ids over the same vectors, and the brd14 embedding; standard library only, no minting, no registry ([py/README.md](py/README.md)) |
+| `py/` | Python package `eid` (distribution `fiberfx-eid`): parse, format, binary, leases and stream ids over the same vectors; standard library only, no minting, no registry ([py/README.md](py/README.md)) |
 | `rows/eid.rows.sh` | The gates, run from the root of the tree: the checks above and each property with its control, as one row per property |
 | `rows/eid-ts.rows.sh` | The TypeScript package's rows: `bun test` over every vector row, `tsc --noEmit` (strict) and two planted mutants |
 | `rows/eid-py.rows.sh` | The Python package's rows: `python3` 3.12 or later, `unittest` over every vector row, the brd14 embedding, three planted mutants and a tampered vector (`eid-py-tampered-vector`) |
