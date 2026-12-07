@@ -1,4 +1,3 @@
-// Deprecated: use code.jonnify.com/ecd-id
-module github.com/fiberfx/ecd-id/go
+module code.jonnify.com/ecd-id
 
 go 1.27.4
