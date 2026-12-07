@@ -5,6 +5,8 @@
 //
 // The package uses the standard library only. Clocks, lease stores, process ids and random sources are interfaces,
 // so restarts, clocks set back and cloned processes can be exercised deterministically.
+//
+// Deprecated: use code.jonnify.com/ecd-id. This path, github.com/fiberfx/ecd-id/go, takes no new versions.
 package eid
 
 import "bytes"
