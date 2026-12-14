@@ -101,6 +101,7 @@ kan	usr	entity	live	-	user turn, a user line of a transcript that carries no too
 llm	arc	entity	live	-	archived conversation
 llm	cnv	entity	live	-	conversation
 llm	ses	entity	live	-	chat session, resident while it is in use
+mxc	iss	entity	live	-	MX Code issue: an identity that survives tracker and hosting moves
 mxe	cor	correlation	live	-	correlation id
 mxe	itm	entity	live	-	item key in an mx-echo app's store
 mxe	req	request	live	-	request
