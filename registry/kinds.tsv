@@ -63,6 +63,8 @@ emq	msg	entity	live	-	bus message
 emq	sto	store	live	-	store
 emq	sub	entity	live	-	bus subscription
 emq	txn	transaction	live	-	transaction
+fvm	cor	correlation	live	-	correlation id
+fvm	req	request	live	-	request
 fvx	act	activation	live	-	activation
 fvx	req	request	live	-	request
 fvx	run	run	live	-	run
@@ -108,3 +110,5 @@ mxe	req	request	live	-	request
 mxe	sto	store	live	-	the store of an mx-echo app
 mxr	req	request	live	-	request
 mxr	run	run	live	-	run
+tvm	cor	correlation	live	-	correlation id
+tvm	req	request	live	-	request
