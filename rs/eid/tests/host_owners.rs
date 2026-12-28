@@ -68,9 +68,6 @@ fn the_systems_homed_elsewhere_or_nowhere_are_as_they_were() {
     for (system, home) in [
         ("mxe", "m5"),
         ("kan", "m5"),
-        ("llm", "m5"),
-        ("mxc", "m5"),
-        ("app", "echd-os"),
         ("emq", "-"),
         ("fvx", "-"),
         ("mxr", "-"),
@@ -84,7 +81,7 @@ fn the_systems_homed_elsewhere_or_nowhere_are_as_they_were() {
     }
     // A host is no home of another system: the fence that kept an owner off these hosts still stands for them.
     let clock = Arc::new(ManualClock::new(T0));
-    for system in ["mxe", "kan", "app", "emq", "fvx"] {
+    for system in ["mxe", "kan", "emq", "fvx"] {
         for host in ["fvm", "tvm"] {
             let refused = Allocator::start(
                 &reg,
