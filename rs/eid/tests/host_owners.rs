@@ -1,5 +1,6 @@
 //! The registry's host systems: `fvm` and `tvm`, each homed on the host it is named for. An owner of a host's own
-//! records starts there and nowhere else, and the systems homed elsewhere, or nowhere, are as they were.
+//! records starts there and nowhere else, and the systems homed elsewhere, or nowhere, are as they were. The tests'
+//! names begin with `registry_`, by which the gate eid-registry of rows/eid.rows.sh selects them.
 
 mod common;
 
@@ -15,7 +16,7 @@ fn code(text: &str) -> Code {
 }
 
 #[test]
-fn each_host_system_starts_on_its_own_host_and_nowhere_else() {
+fn registry_each_host_system_starts_on_its_own_host_and_nowhere_else() {
     let reg = repo_registry();
     for (system, home, other) in [("fvm", "fvm", "tvm"), ("tvm", "tvm", "fvm")] {
         let row = reg.system(code(system)).expect("the system's row");
@@ -58,16 +59,19 @@ fn each_host_system_starts_on_its_own_host_and_nowhere_else() {
         }
     }
     println!(
-        "host owners: fvm starts on fvm and tvm on tvm; each is refused on the other host, on m5 and with no home"
+        "registry: fvm starts on fvm and tvm on tvm; each is refused on the other host, on m5 and with no home"
     );
 }
 
 #[test]
-fn the_systems_homed_elsewhere_or_nowhere_are_as_they_were() {
+fn registry_the_systems_homed_elsewhere_or_nowhere_are_as_they_were() {
     let reg = repo_registry();
     for (system, home) in [
         ("mxe", "m5"),
         ("kan", "m5"),
+        ("llm", "m5"),
+        ("mxc", "m5"),
+        ("app", "echd-os"),
         ("emq", "-"),
         ("fvx", "-"),
         ("mxr", "-"),
@@ -81,7 +85,7 @@ fn the_systems_homed_elsewhere_or_nowhere_are_as_they_were() {
     }
     // A host is no home of another system: the fence that kept an owner off these hosts still stands for them.
     let clock = Arc::new(ManualClock::new(T0));
-    for system in ["mxe", "kan", "emq", "fvx"] {
+    for system in ["mxe", "kan", "app", "emq", "fvx"] {
         for host in ["fvm", "tvm"] {
             let refused = Allocator::start(
                 &reg,
